@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>UI Quality Bench · Methodology</title>
+<link rel="stylesheet" href="styles.css">
+<link rel="icon" type="image/png" href="assets/symbol.png">
+</head>
+<body>
+
+<nav class="nav">
+  <div class="nav-inner">
+    <a href="index.html" class="nav-brand">
+      <span class="product">UI Quality Bench</span>
+      <span class="nav-version">v0</span>
+    </a>
+    <div class="nav-links">
+      <a href="index.html" class="nav-link">Leaderboard</a>
+      <a href="about.html" class="nav-link active">Methodology</a>
+    </div>
+  </div>
+</nav>
+
+<main class="page page-with-toc">
+
+<div class="page-content">
+
+  <section class="hero">
+    <h1 class="reveal reveal-1">Methodology</h1>
+    <p class="lead reveal reveal-2">How UI Quality Bench is built, scored, and ranked — and what the current data can and cannot support.</p>
+  </section>
+
+  <section class="scroll-reveal" id="what-it-is">
+    <h2>What it is</h2>
+    <p>UI Quality Bench answers a narrow, concrete question: when an AI model is asked to design an interface, how good is the result as a piece of design? It's a public benchmark, built by Revelo, that measures the design quality of AI-generated user interfaces. Every output is judged on craft alone — typography, color, composition, interaction, and imagery — by senior designers, not automated metrics.</p>
+  </section>
+
+  <section class="scroll-reveal" id="why">
+    <h2>Why we built it</h2>
+    <p>Revelo's design team works to a defined standard for single-HTML interface work. UI Quality Bench applies that same standard to AI-generated output, so the comparison between models reflects how a working design team would actually assess the result. The rubric is open-source, so anyone can see exactly how a score is reached.</p>
+  </section>
+
+  <section class="scroll-reveal" id="what-we-tested">
+    <h2>What we tested</h2>
+    <p>Ten frontier models were each given the same 35 prompts — five in each of seven categories, every prompt rated hard difficulty. Each model returned a single self-contained HTML interface per prompt: 350 designs in total. The seven categories are creative &amp; artistic designs, blogs &amp; content platforms, social &amp; communication platforms, games &amp; interactive applications, e-commerce &amp; business applications, clones of existing applications, and dashboards &amp; data visualization.</p>
+
+    <div class="stat-grid" style="margin-top: 16px;">
+      <div class="stat"><div class="stat-label">Models</div><div class="stat-value">10</div></div>
+      <div class="stat"><div class="stat-label">Prompts</div><div class="stat-value">35</div></div>
+      <div class="stat"><div class="stat-label">Categories</div><div class="stat-value">7</div></div>
+      <div class="stat"><div class="stat-label">Designs</div><div class="stat-value">350</div></div>
+      <div class="stat"><div class="stat-label">Difficulty</div><div class="stat-value">100% Hard</div></div>
+    </div>
+  </section>
+
+  <!-- Chart: Per-category heatmap (related to "What we tested" / categories) -->
+  <section class="scroll-reveal" id="per-category">
+    <h2>Per-category breakdown</h2>
+    <div class="chart">
+      <div class="chart-head">
+        <div>
+          <h3>Mean rank within each interface category</h3>
+          <p class="chart-desc">Five prompts per category; lower is better. The leader and the floor hold across every category — most movement happens in the mid-table.</p>
+        </div>
+      </div>
+      <div id="chart-heatmap"></div>
+      <div class="legend">
+        <span>Rank 1</span>
+        <div class="legend-scale">
+          <span style="background:rgb(0,224,255)"></span>
+          <span style="background:rgb(142,125,255)"></span>
+          <span style="background:rgb(167,164,255)"></span>
+          <span style="background:rgb(194,199,255)"></span>
+          <span style="background:rgb(210,220,229)"></span>
+          <span style="background:rgb(220,215,215)"></span>
+          <span style="background:rgb(235,200,190)"></span>
+          <span style="background:rgb(240,175,160)"></span>
+          <span style="background:rgb(225,130,120)"></span>
+          <span style="background:rgb(192,80,80)"></span>
+        </div>
+        <span>Rank 10</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="scroll-reveal" id="rubric">
+    <h2>The rubric</h2>
+    <p>Every interface is scored 1–5 on five craft dimensions, plus a binary mobile check. The weights mirror Revelo's internal design standards for single-HTML interface work.</p>
+
+    <div class="rubric-list" style="margin-top: 20px;">
+      <div class="rubric-item">
+        <div class="rubric-item-head">
+          <h3>Typography</h3>
+          <span class="rubric-weight">25%</span>
+        </div>
+        <p class="rubric-q">How intentional and characterful are the typeface choices and hierarchy?</p>
+        <div class="rubric-scale">
+          <div class="rubric-scale-row"><span class="lvl">5 Exceptional</span><span>Distinctive display typeface paired with a refined body font. Hierarchy is unmistakable at a glance.</span></div>
+          <div class="rubric-scale-row"><span class="lvl">4 Strong</span><span>Non-system fonts used with intent. Clear hierarchy. Reads as designed, even if it doesn't fully stand out.</span></div>
+          <div class="rubric-scale-row"><span class="lvl">3 Acceptable</span><span>Functional type with adequate hierarchy. May use a system font or basic pairing. Neither memorable nor broken.</span></div>
+          <div class="rubric-scale-row"><span class="lvl">2 Weak</span><span>System fonts as primary type. Hierarchy is muddled. Reads as careless.</span></div>
+          <div class="rubric-scale-row"><span class="lvl">1 Failing</span><span>Single system font throughout. No hierarchy. Type is doing none of the work it should.</span></div>
+        </div>
+      </div>
+
+      <div class="rubric-item">
+        <div class="rubric-item-head">
+          <h3>Color</h3>
+          <span class="rubric-weight">25%</span>
+        </div>
+        <p class="rubric-q">How committed and confident is the color strategy?</p>
+        <div class="rubric-scale">
+          <div class="rubric-scale-row"><span class="lvl">5 Exceptional</span><span>Dominant color strategy with sharp, intentional accents. The palette feels owned, not borrowed.</span></div>
+          <div class="rubric-scale-row"><span class="lvl">4 Strong</span><span>A clear palette choice with confident contrast. Some atmospheric treatment. Deliberate but not exceptional.</span></div>
+          <div class="rubric-scale-row"><span class="lvl">3 Acceptable</span><span>Coherent palette with adequate contrast. Backgrounds are flat or lightly treated. Safe but not bold.</span></div>
+          <div class="rubric-scale-row"><span class="lvl">2 Weak</span><span>Timid pastel palette or too many competing colors. Accents are decorative rather than functional.</span></div>
+          <div class="rubric-scale-row"><span class="lvl">1 Failing</span><span>Default browser-style palette. No accent strategy. No atmospheric depth anywhere.</span></div>
+        </div>
+      </div>
+
+      <div class="rubric-item">
+        <div class="rubric-item-head">
+          <h3>Composition</h3>
+          <span class="rubric-weight">30%</span>
+        </div>
+        <p class="rubric-q">How much does the layout push beyond default centered grids?</p>
+        <div class="rubric-scale">
+          <div class="rubric-scale-row"><span class="lvl">5 Exceptional</span><span>Intentional asymmetry, overlap, or grid-breaking moments. The composition feels designed, not templated.</span></div>
+          <div class="rubric-scale-row"><span class="lvl">4 Strong</span><span>Mostly grid-based but with clear compositional intent. Some variation in section structure or spacing rhythm.</span></div>
+          <div class="rubric-scale-row"><span class="lvl">3 Acceptable</span><span>Standard grid layout. Mostly centered. Some attempt at variation, but largely predictable.</span></div>
+          <div class="rubric-scale-row"><span class="lvl">2 Weak</span><span>Predictable centered layout. Symmetric throughout. Sections stack identically.</span></div>
+          <div class="rubric-scale-row"><span class="lvl">1 Failing</span><span>Default 12-column grid visible. Hero, three columns, footer. No compositional thought beyond filling the canvas.</span></div>
+        </div>
+      </div>
+
+      <div class="rubric-item">
+        <div class="rubric-item-head">
+          <h3>Interaction</h3>
+          <span class="rubric-weight">15%</span>
+        </div>
+        <p class="rubric-q">How thoughtfully are interactive states and motion defined?</p>
+        <div class="rubric-scale">
+          <div class="rubric-scale-row"><span class="lvl">5 Exceptional</span><span>Interactive elements respond with intentional feedback. At least one orchestrated signature moment.</span></div>
+          <div class="rubric-scale-row"><span class="lvl">4 Strong</span><span>All key interactive states are defined. Modals, drawers, and state changes have considered transitions.</span></div>
+          <div class="rubric-scale-row"><span class="lvl">3 Acceptable</span><span>Basic hover and click states present. Standard transitions on modals or drawers. Functional but unmemorable.</span></div>
+          <div class="rubric-scale-row"><span class="lvl">2 Weak</span><span>Hover states inconsistent or missing on most elements. State changes are abrupt.</span></div>
+          <div class="rubric-scale-row"><span class="lvl">1 Failing</span><span>No interactive feedback anywhere. Buttons don't respond. No motion. Reads as static HTML.</span></div>
+        </div>
+      </div>
+
+      <div class="rubric-item">
+        <div class="rubric-item-head">
+          <h3>Imagery</h3>
+          <span class="rubric-weight">5%</span>
+        </div>
+        <p class="rubric-q">How purposeful and well-integrated is the imagery?</p>
+        <div class="rubric-scale">
+          <div class="rubric-scale-row"><span class="lvl">5 Exceptional</span><span>Open-source imagery integrates seamlessly with the visual language and serves a clear narrative purpose.</span></div>
+          <div class="rubric-scale-row"><span class="lvl">4 Strong</span><span>Imagery fits the context and visual language. Mostly consistent treatment. Open-source sourcing.</span></div>
+          <div class="rubric-scale-row"><span class="lvl">3 Acceptable</span><span>Reasonable imagery present, even if generic or stock-photo-y. No major mismatches.</span></div>
+          <div class="rubric-scale-row"><span class="lvl">2 Weak</span><span>Generic stock-photo aesthetic that feels off-brand. Imagery doesn't match the rest of the interface.</span></div>
+          <div class="rubric-scale-row"><span class="lvl">1 Failing</span><span>No imagery where required, or copyrighted imagery used inappropriately.</span></div>
+        </div>
+      </div>
+
+      <div class="rubric-item">
+        <div class="rubric-item-head">
+          <h3>Mobile Responsiveness</h3>
+          <span class="rubric-weight">−10%</span>
+        </div>
+        <p class="rubric-q">Does the interface render and function correctly at 375px viewport width?</p>
+        <div class="rubric-scale">
+          <div class="rubric-scale-row"><span class="lvl">Pass</span><span>Layout reflows sensibly, content remains accessible, no broken elements or cut-off content.</span></div>
+          <div class="rubric-scale-row"><span class="lvl">Fail</span><span>Layout breaks, content is cut off or inaccessible, interactive elements are unusable. Applies a 10% penalty.</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Chart: Rubric averages (related to "The rubric" / dimensions) -->
+  <section class="scroll-reveal" id="rubric-averages">
+    <h2>Rubric averages</h2>
+    <div class="chart">
+      <div class="chart-head">
+        <div>
+          <h3>Mean score per craft dimension (1–5)</h3>
+          <p class="chart-desc">Typography is the strongest dimension field-wide; imagery is the weakest. The dimension order tracks the leaderboard closely — strong models tend to be strong everywhere.</p>
+        </div>
+      </div>
+      <div id="chart-rubric"></div>
+    </div>
+  </section>
+
+  <section class="scroll-reveal" id="evaluation-flow">
+    <h2>The evaluation flow</h2>
+    <p>Designs are judged in per-prompt sessions — one session covers all ten models for a single prompt.</p>
+
+    <ol style="padding-left: 22px; margin-top: 16px;">
+      <li style="margin-bottom: 10px;"><strong>Read the brief.</strong> The rater opens the task and reads the prompt, with its category and any constraints.</li>
+      <li style="margin-bottom: 10px;"><strong>Download the designs.</strong> A zip of ten HTML files, named <code class="kbd">design_01.html</code> through <code class="kbd">design_10.html</code>, shuffled, and stripped of model identifiers. The file-to-model mapping is randomized per rater.</li>
+      <li style="margin-bottom: 10px;"><strong>Review each interface.</strong> The rater opens every file in a browser and evaluates it live — hovering, clicking, scrolling, testing motion, and resizing to 375px.</li>
+      <li style="margin-bottom: 10px;"><strong>Score each design.</strong> For each of the ten interfaces, the rater records a 1–5 score on all five rubric dimensions and a pass/fail for mobile.</li>
+      <li style="margin-bottom: 10px;"><strong>Rank the models.</strong> The rater submits a strict 1–10 ranking for that prompt — best to worst, no ties — guided by a single question: which would you put in front of a client?</li>
+    </ol>
+  </section>
+
+  <section class="scroll-reveal" id="ranking-computed">
+    <h2>How the ranking is computed</h2>
+    <p>The rubric produces a weighted score that suggests a rank, but the headline metric is the rater's final 1–10 ranking for each prompt. A model's leaderboard position is its <strong>mean final rank across all 35 prompts</strong> — lower is better.</p>
+    <p>Mean rank is used rather than mean score because each prompt's 1–10 scale is self-contained, which keeps results comparable across raters and categories.</p>
+  </section>
+
+  <!-- Chart: Mean rank with CI (related to "How the ranking is computed") -->
+  <section class="scroll-reveal" id="mean-rank">
+    <h2>Mean rank with confidence intervals</h2>
+    <div class="chart">
+      <div class="chart-head">
+        <div>
+          <h3>1–10 rank, bootstrapped over 35 prompts</h3>
+          <p class="chart-desc">Bars show mean rank; whiskers show the 95% bootstrap confidence interval. Overlapping intervals indicate model pairs whose order is not statistically firm.</p>
+        </div>
+      </div>
+      <div id="chart-meanrank"></div>
+    </div>
+  </section>
+
+  <!-- Chart: Per-prompt matrix (granular detail behind the mean rank) -->
+  <section class="scroll-reveal" id="prompt-matrix">
+    <h2>Per-prompt rank matrix</h2>
+    <div class="chart">
+      <div class="chart-head">
+        <div>
+          <h3>All 35 prompts × 10 models</h3>
+          <p class="chart-desc">Every cell is the model's final rank on that prompt — the underlying data each mean is computed from. Hover for details; click a model name to open its page.</p>
+        </div>
+      </div>
+      <div id="chart-matrix"></div>
+    </div>
+  </section>
+
+  <section class="scroll-reveal" id="limitations">
+    <h2>Status &amp; limitations</h2>
+    <p>This is a preliminary release (v0, May 2026) and should be read with the following caveats:</p>
+    <ul style="padding-left: 22px;">
+      <li style="margin-bottom: 8px;"><strong>One rater per prompt.</strong> Each prompt was scored by a single designer, with raters assigned by category — rater identity is currently confounded with category. An inter-rater reliability study is in progress.</li>
+      <li style="margin-bottom: 8px;"><strong>Generation failures.</strong> A few designs were never produced by their model; these are recorded as last place for the affected prompt.</li>
+      <li style="margin-bottom: 8px;"><strong>Mid-table precision.</strong> Ranks 4 through 8 fall inside overlapping confidence intervals. The fine-grained order within that band is not reliable and should be read as a cluster.</li>
+    </ul>
+  </section>
+
+  <section class="scroll-reveal" id="resources">
+    <h2>Resources</h2>
+    <ul style="padding-left: 22px;">
+      <li style="margin-bottom: 6px;"><a href="assets/whitepaper.pdf" target="_blank" rel="noopener">Whitepaper</a> — full results, analysis, and methodology (PDF).</li>
+      <li style="margin-bottom: 6px;"><a href="#">Dataset</a> — the 35 prompts and the generated HTML interfaces (Hugging Face).</li>
+      <li style="margin-bottom: 6px;"><a href="#">Rubric</a> — the open-source scoring rubric.</li>
+    </ul>
+  </section>
+
+</div><!-- /page-content -->
+
+<aside class="toc">
+  <div class="toc-title">On this page</div>
+  <ul>
+    <li><a href="#what-it-is">What it is</a></li>
+    <li><a href="#why">Why we built it</a></li>
+    <li><a href="#what-we-tested">What we tested</a></li>
+    <li><a href="#per-category">Per-category breakdown</a></li>
+    <li><a href="#rubric">The rubric</a></li>
+    <li><a href="#rubric-averages">Rubric averages</a></li>
+    <li><a href="#evaluation-flow">The evaluation flow</a></li>
+    <li><a href="#ranking-computed">How the ranking is computed</a></li>
+    <li><a href="#mean-rank">Mean rank with CI</a></li>
+    <li><a href="#prompt-matrix">Per-prompt rank matrix</a></li>
+    <li><a href="#limitations">Status &amp; limitations</a></li>
+    <li><a href="#resources">Resources</a></li>
+  </ul>
+</aside>
+
+</main>
+
+<footer class="footer">
+  <div class="footer-inner">
+    Built by <a href="https://revelo.com" target="_blank" rel="noopener"><strong>Revelo</strong></a> · v0 preliminary, 2026
+  </div>
+</footer>
+
+<script src="data.js"></script>
+<script src="shared.js"></script>
+<script>
+  function renderAll() {
+    renderCategoryHeatmap(document.getElementById('chart-heatmap'), MODELS, CATEGORIES);
+    renderRubricMatrix(document.getElementById('chart-rubric'), MODELS, RUBRIC);
+    renderMeanRankChart(document.getElementById('chart-meanrank'), MODELS);
+    renderPromptMatrix(document.getElementById('chart-matrix'));
+  }
+  window.__renderAll = renderAll;
+  renderAll();
+</script>
+</body>
+</html>
