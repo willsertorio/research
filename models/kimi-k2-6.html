@@ -1,168 +1,275 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="light">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Kimi K2.6 · UI Quality Bench</title>
-<link rel="stylesheet" href="../styles.css">
-<link rel="icon" type="image/png" href="../assets/symbol.png">
+<title>Kimi K2.6 — UI Quality Bench</title>
+<link rel="icon" type="image/svg+xml" href='data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><text y=".9em" font-size="90">🖼️</text></svg>'>
+
+<script>
+(function() {
+  try {
+    var stored = localStorage.getItem('uqb-theme');
+    var systemDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+    document.documentElement.setAttribute('data-theme', stored || (systemDark ? 'dark' : 'light'));
+  } catch (e) {}
+})();
+</script>
+
+<link rel="stylesheet" href="../research-styles.css">
 </head>
 <body>
 
-<nav class="nav">
-  <div class="nav-inner">
-    <a href="../index.html" class="nav-brand">
-      <span class="product">UI Quality Bench</span>
-      <span class="nav-version">v0</span>
-    </a>
-    <div class="nav-links">
-      <a href="../index.html" class="nav-link">Leaderboard</a>
-      <a href="../about.html" class="nav-link">Methodology</a>
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="topbar-left">
+      <button class="menu-toggle" type="button" aria-label="Open menu" id="menu-toggle">
+        <svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+      <a href="../index.html" class="brand">UI Quality Bench</a>
+    </div>
+    <div class="topbar-right">
+      <a href="https://revelo.com" target="_blank" rel="noopener" class="topnav-link">
+        <span class="label">revelo.com</span>
+        <span class="ext">↗</span>
+      </a>
+      <button class="theme-toggle" type="button" aria-label="Toggle color theme" id="theme-toggle">
+        <svg class="icon-moon" viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        <svg class="icon-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+      </button>
     </div>
   </div>
-</nav>
+</header>
 
-<main class="page">
+<div class="layout-with-submenu">
 
-  <!-- Model header -->
-  <section class="model-head reveal reveal-1">
-    <div class="model-breadcrumb">
-      <a href="../index.html">Leaderboard</a> &nbsp;/&nbsp; models &nbsp;/&nbsp; <span style="color: var(--text-primary)">kimi-k2-6</span>
+  <aside class="sidebar">
+    <div class="sidebar-scroll">
+      <nav>
+        <div class="sidebar-section">
+          <div class="sidebar-title">About</div>
+          <ul>
+            <li><a href="../index.html" class="sidebar-link">Overview</a></li>
+            <li><a href="../about.html" class="sidebar-link">Methodology</a></li>
+            <li><a href="../assets/whitepaper.pdf" target="_blank" rel="noopener" class="sidebar-link">Whitepaper <span class="ext">↗</span></a></li>
+          </ul>
+        </div>
+        <div class="sidebar-section">
+          <div class="sidebar-title">Models</div>
+          <ul id="sidebar-models"></ul>
+        </div>
+      </nav>
     </div>
-    <div class="model-title">
+    <div class="sidebar-footer">
+      Built by <a href="https://revelo.com" target="_blank" rel="noopener">Revelo</a> · June 2026
+    </div>
+  </aside>
+
+  <aside class="submenu">
+    <ul>
+      <li><a href="#summary">Summary</a></li>
+      <li><a href="#rubric-breakdown">Rubric breakdown</a></li>
+      <li><a href="#categories">Category breakdown</a></li>
+      <li><a href="#per-prompt">Per-prompt rank</a></li>
+      <li><a href="#failures">Generation failures</a></li>
+    </ul>
+  </aside>
+
+  <main class="content">
+
+    <section class="hero" id="summary">
       <h1>Kimi K2.6</h1>
-      <span class="tier-strip tier-2">tier 2</span>
-      <span class="model-vendor">Moonshot AI</span>
-    </div>
-    <div class="model-headstats">
-      <div class="model-headstat"><span class="model-headstat-label">Rank</span><span class="model-headstat-value">#2</span></div>
-      <div class="model-headstat"><span class="model-headstat-label">Mean rank</span><span class="model-headstat-value">2.71</span></div>
-      <div class="model-headstat"><span class="model-headstat-label">95% CI</span><span class="model-headstat-value">2.15–3.38</span></div>
-      <div class="model-headstat"><span class="model-headstat-label">Rubric / 5</span><span class="model-headstat-value">3.00</span></div>
-      <div class="model-headstat"><span class="model-headstat-label">Mobile</span><span class="model-headstat-value">19/103</span></div>
-    </div>
-  </section>
+      <p class="hero-lead">Moonshot AI · Rank #2 of 10 · Tier 2</p>
 
-  <!-- Characterization -->
-  <div class="model-char tier-2 reveal reveal-2">
-    A clear but volatile second. Nine outright wins and strong typography and color scores — but the highest variance of any contender, the only top model with a last-place finish (a P14 outlier it failed to generate). Statistically clear of MiniMax (p = 0.02), and alone in Tier 2.
-    <p class="muted" style="margin-top: 14px; font-size: 13px;"><strong>Generation failures:</strong> No usable output on 1 prompt; scored as last place.</p>
-  </div>
-
-  <!-- Stat grid -->
-  <section class="scroll-reveal">
-    <h2>Record</h2>
-    <div class="stat-grid">
-      <div class="stat"><div class="stat-label">Wins</div><div class="stat-value">9</div><div class="stat-sub">outright prompt firsts</div></div>
-      <div class="stat"><div class="stat-label">Top-3</div><div class="stat-value">30<span style="font-size:14px;color:var(--text-secondary)"> / 35</span></div><div class="stat-sub">podium finishes</div></div>
-      <div class="stat"><div class="stat-label">Bottom</div><div class="stat-value">2</div><div class="stat-sub">rank-9 or 10 finishes</div></div>
-      <div class="stat"><div class="stat-label">Rank σ</div><div class="stat-value">±1.87</div><div class="stat-sub">standard deviation</div></div>
-      <div class="stat"><div class="stat-label">Best – worst</div><div class="stat-value">1.0–10.0</div><div class="stat-sub">rank range</div></div>
-      <div class="stat"><div class="stat-label">Mobile</div><div class="stat-value">19<span style="font-size:14px;color:var(--text-secondary)"> / 103</span></div><div class="stat-sub">375px pass rate</div></div>
-    </div>
-  </section>
-
-  <!-- Rubric breakdown -->
-  <section class="scroll-reveal">
-    <h2>Rubric breakdown</h2>
-    <div class="chart">
-      <div class="chart-head">
-        <div>
-          <h3>Score per craft dimension (1–5)</h3>
-          <p class="chart-desc">Each interface is scored 1–5 on five craft dimensions. The bars below show this model's mean across all 35 prompts, weighted into the overall rubric total of <strong class="mono">3.00</strong>.</p>
+      <div class="model-headstats">
+        <div class="model-headstat">
+          <div class="model-headstat-value">2.71</div>
+          <div class="model-headstat-label">Mean rank</div>
+        </div>
+        <div class="model-headstat">
+          <div class="model-headstat-value">2.15–3.38</div>
+          <div class="model-headstat-label">95% CI</div>
+        </div>
+        <div class="model-headstat">
+          <div class="model-headstat-value">3.00</div>
+          <div class="model-headstat-label">Rubric / 5</div>
+        </div>
+        <div class="model-headstat">
+          <div class="model-headstat-value">19<span style="font-size: 12px; color: var(--text-secondary);">/103</span></div>
+          <div class="model-headstat-label">Mobile</div>
+        </div>
+        <div class="model-headstat">
+          <div class="model-headstat-value">9</div>
+          <div class="model-headstat-label">Wins</div>
+        </div>
+        <div class="model-headstat">
+          <div class="model-headstat-value">30</div>
+          <div class="model-headstat-label">Top-3</div>
+        </div>
+        <div class="model-headstat">
+          <div class="model-headstat-value">1.0–10.0</div>
+          <div class="model-headstat-label">Best – worst</div>
         </div>
       </div>
-      <div id="chart-rubric"></div>
-    </div>
-  </section>
 
-  <!-- Category breakdown -->
-  <section class="scroll-reveal">
-    <h2>Category breakdown</h2>
-    <div class="chart">
-      <div class="chart-head">
-        <div>
-          <h3>Mean rank within each interface category</h3>
-          <p class="chart-desc">Five prompts per category. The chart highlights where this model is relatively stronger or weaker — but note that with five prompts per category, fine-grained category claims are best read alongside the overall mean rank of <strong class="mono">2.71</strong>.</p>
+      <p class="model-char">A clear but volatile second. Nine outright wins and strong typography and color scores — but the highest variance of any contender, the only top model with a last-place finish (a P14 outlier it failed to generate). Statistically clear of MiniMax (p = 0.02), and alone in Tier 2.</p>
+    </section>
+
+    <section id="rubric-breakdown">
+      <h2>Rubric breakdown</h2>
+      <div class="chart">
+        <div class="chart-head">
+          <h3>Mean score per rubric dimension</h3>
+          <p class="chart-desc">Kimi K2.6's 1–5 score on each of the five craft dimensions, averaged across all 35 prompts and three raters.</p>
+        </div>
+        <div id="chart-rubric"></div>
+      </div>
+    </section>
+
+    <section id="categories">
+      <h2>Category breakdown</h2>
+      <div class="chart">
+        <div class="chart-head">
+          <h3>Mean rank by interface category</h3>
+          <p class="chart-desc">Average finishing position within each of the seven categories (lower is better).</p>
+        </div>
+        <div id="chart-category"></div>
+      </div>
+    </section>
+
+    <section id="per-prompt">
+      <h2>Per-prompt rank</h2>
+      <div class="chart">
+        <div class="chart-head">
+          <h3>All 35 prompts</h3>
+          <p class="chart-desc">Kimi K2.6's mean rank on each prompt. Darker = better; lighter = worse. Hover for the exact value.</p>
+        </div>
+        <div id="chart-strip" style="margin-top: 6px;"></div>
+        <div style="display: grid; grid-template-columns: repeat(7, 1fr); gap: 2px; margin-top: 6px; font-size: 10.5px; color: var(--text-secondary); font-family: var(--font-mono);">
+          <div style="text-align:center;">Creative</div>
+          <div style="text-align:center;">Blogs</div>
+          <div style="text-align:center;">Social</div>
+          <div style="text-align:center;">Games</div>
+          <div style="text-align:center;">E-comm</div>
+          <div style="text-align:center;">Clones</div>
+          <div style="text-align:center;">Dashboards</div>
         </div>
       </div>
-      <div id="chart-category"></div>
-    </div>
-  </section>
+    </section>
 
-  <!-- Per-prompt strip -->
-  <section class="scroll-reveal">
-    <h2>Per-prompt finishes</h2>
-    <div class="chart">
-      <div class="chart-head">
-        <div>
-          <h3>Rank on each of the 35 prompts</h3>
-          <p class="chart-desc">Cells are ordered P1 to P35, grouped by category. Hover any cell for prompt details.</p>
-        </div>
-      </div>
-      <div id="chart-strip" style="margin-top: 6px;"></div>
-      <div style="display: grid; grid-template-columns: repeat(7, 1fr); gap: 2px; margin-top: 4px;">
-        
-          <div style="font-family: var(--font-mono); font-size: 10px; color: var(--text-secondary); text-align: center; text-transform: uppercase; letter-spacing: 0.04em;">Creative</div>
-        
-          <div style="font-family: var(--font-mono); font-size: 10px; color: var(--text-secondary); text-align: center; text-transform: uppercase; letter-spacing: 0.04em;">Blogs</div>
-        
-          <div style="font-family: var(--font-mono); font-size: 10px; color: var(--text-secondary); text-align: center; text-transform: uppercase; letter-spacing: 0.04em;">Social</div>
-        
-          <div style="font-family: var(--font-mono); font-size: 10px; color: var(--text-secondary); text-align: center; text-transform: uppercase; letter-spacing: 0.04em;">Games</div>
-        
-          <div style="font-family: var(--font-mono); font-size: 10px; color: var(--text-secondary); text-align: center; text-transform: uppercase; letter-spacing: 0.04em;">E-comm</div>
-        
-          <div style="font-family: var(--font-mono); font-size: 10px; color: var(--text-secondary); text-align: center; text-transform: uppercase; letter-spacing: 0.04em;">Clones</div>
-        
-          <div style="font-family: var(--font-mono); font-size: 10px; color: var(--text-secondary); text-align: center; text-transform: uppercase; letter-spacing: 0.04em;">Dashboards</div>
-        
-      </div>
-      <div class="legend" style="margin-top: 16px;">
-        <span>Rank 1</span>
-        <div class="legend-scale">
-          <span style="background:rgb(0,224,255)"></span>
-          <span style="background:rgb(142,125,255)"></span>
-          <span style="background:rgb(167,164,255)"></span>
-          <span style="background:rgb(194,199,255)"></span>
-          <span style="background:rgb(210,220,229)"></span>
-          <span style="background:rgb(220,215,215)"></span>
-          <span style="background:rgb(235,200,190)"></span>
-          <span style="background:rgb(240,175,160)"></span>
-          <span style="background:rgb(225,130,120)"></span>
-          <span style="background:rgb(192,80,80)"></span>
-        </div>
-        <span>Rank 10</span>
-      </div>
-    </div>
-  </section>
+    
+    <section id="failures">
+      <h2>Generation failures</h2>
+      <p>No usable output on 1 prompt; scored as last place for those prompts.</p>
+    </section>
+    
 
-  <!-- Bottom nav -->
-  <section class="scroll-reveal" style="margin-top: 48px; display: flex; gap: 12px;">
-    <a href="../index.html" class="btn">← Back to leaderboard</a>
-    <a href="../about.html" class="btn">Methodology<span class="arrow">→</span></a>
-  </section>
-
-</main>
-
-<footer class="footer">
-  <div class="footer-inner">
-    Built by <a href="https://revelo.com" target="_blank" rel="noopener"><strong>Revelo</strong></a> · v0, June 2026
-  </div>
-</footer>
+  </main>
+</div>
 
 <script src="../data.js"></script>
 <script src="../shared.js"></script>
 <script>
-  const MODEL_SLUG = "kimi-k2-6";
+var SLUG = "kimi-k2-6";
+var MODEL = MODELS.find(function(x) { return x.slug === SLUG; });
+
+// Sidebar models — alphabetical, current highlighted
+(function() {
+  var ul = document.getElementById('sidebar-models');
+  if (!ul) return;
+  var sorted = MODELS.slice().sort(function(a, b) {
+    return a.name.toLowerCase().localeCompare(b.name.toLowerCase());
+  });
+  sorted.forEach(function(mm) {
+    var li = document.createElement('li');
+    var a = document.createElement('a');
+    a.href = mm.slug + '.html';
+    a.className = 'sidebar-link' + (mm.slug === SLUG ? ' active' : '');
+    a.textContent = mm.name;
+    li.appendChild(a);
+    ul.appendChild(li);
+  });
+})();
+
+// Charts
+(function() {
   function renderAll() {
-    const model = modelBySlug(MODEL_SLUG);
-    renderModelRubric(document.getElementById('chart-rubric'), model, RUBRIC);
-    renderModelCategoryBars(document.getElementById('chart-category'), model, CATEGORIES);
-    renderModelPromptStrip(document.getElementById('chart-strip'), MODEL_SLUG);
+    var rb = document.getElementById('chart-rubric');
+    if (rb && typeof renderModelRubric === 'function') renderModelRubric(rb, MODEL, RUBRIC);
+    var cat = document.getElementById('chart-category');
+    if (cat && typeof renderModelCategoryBars === 'function') renderModelCategoryBars(cat, MODEL, CATEGORIES);
+    var strip = document.getElementById('chart-strip');
+    if (strip && typeof renderModelPromptStrip === 'function') renderModelPromptStrip(strip, SLUG);
   }
   window.__renderAll = renderAll;
-  renderAll();
+  if (document.readyState !== 'loading') renderAll();
+  else document.addEventListener('DOMContentLoaded', renderAll);
+  var t = null;
+  window.addEventListener('resize', function() { if (t) clearTimeout(t); t = setTimeout(renderAll, 250); });
+})();
+
+// Submenu scroll-spy
+(function() {
+  var links = document.querySelectorAll('.submenu a[href^="#"]');
+  if (!links.length) return;
+  var sections = Array.from(links).map(function(a) {
+    return { link: a, target: document.getElementById(a.getAttribute('href').slice(1)) };
+  }).filter(function(s) { return s.target; });
+  var raf = null;
+  function update() {
+    raf = null;
+    var active = sections[0];
+    for (var i = 0; i < sections.length; i++) {
+      if (sections[i].target.getBoundingClientRect().top - 140 <= 0) active = sections[i];
+    }
+    links.forEach(function(a) { a.classList.remove('active'); });
+    active.link.classList.add('active');
+  }
+  window.addEventListener('scroll', function() { if (!raf) raf = requestAnimationFrame(update); }, { passive: true });
+  update();
+})();
+
+// Mobile drawer
+(function() {
+  var btn = document.getElementById('menu-toggle');
+  if (!btn) return;
+  btn.addEventListener('click', function(e) {
+    e.stopPropagation();
+    document.body.classList.toggle('menu-open');
+  });
+  document.addEventListener('click', function(e) {
+    if (!document.body.classList.contains('menu-open')) return;
+    var sidebar = document.querySelector('.sidebar');
+    if (sidebar && !sidebar.contains(e.target) && e.target !== btn) {
+      document.body.classList.remove('menu-open');
+    }
+  });
+  document.addEventListener('keydown', function(e) {
+    if (e.key === 'Escape') document.body.classList.remove('menu-open');
+  });
+})();
+
+// Theme toggle
+(function() {
+  var btn = document.getElementById('theme-toggle');
+  if (!btn) return;
+  btn.addEventListener('click', function() {
+    var current = document.documentElement.getAttribute('data-theme') || 'light';
+    var next = current === 'dark' ? 'light' : 'dark';
+    document.documentElement.setAttribute('data-theme', next);
+    try { localStorage.setItem('uqb-theme', next); } catch (e) {}
+    if (window.__renderAll) window.__renderAll();
+  });
+  try {
+    var mq = window.matchMedia('(prefers-color-scheme: dark)');
+    mq.addEventListener && mq.addEventListener('change', function(e) {
+      if (!localStorage.getItem('uqb-theme')) {
+        document.documentElement.setAttribute('data-theme', e.matches ? 'dark' : 'light');
+        if (window.__renderAll) window.__renderAll();
+      }
+    });
+  } catch (e) {}
+})();
 </script>
 
 </body>

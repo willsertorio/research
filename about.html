@@ -26,7 +26,7 @@
       <button class="menu-toggle" type="button" aria-label="Open menu" id="menu-toggle">
         <svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
       </button>
-      <a href="index-new.html" class="brand">UI Quality Bench</a>
+      <a href="index.html" class="brand">UI Quality Bench</a>
     </div>
     <div class="topbar-right">
       <a href="https://revelo.com" target="_blank" rel="noopener" class="topnav-link">
@@ -49,8 +49,8 @@
         <div class="sidebar-section">
           <div class="sidebar-title">About</div>
           <ul>
-            <li><a href="index-new.html" class="sidebar-link">Overview</a></li>
-            <li><a href="about-new.html" class="sidebar-link active">Methodology</a></li>
+            <li><a href="index.html" class="sidebar-link">Overview</a></li>
+            <li><a href="about.html" class="sidebar-link active">Methodology</a></li>
             <li><a href="assets/whitepaper.pdf" target="_blank" rel="noopener" class="sidebar-link">Whitepaper <span class="ext">↗</span></a></li>
           </ul>
         </div>
@@ -219,7 +219,7 @@
   sorted.forEach(function(m) {
     var li = document.createElement('li');
     var a = document.createElement('a');
-    a.href = 'models-new/' + m.slug + '.html';
+    a.href = 'models/' + m.slug + '.html';
     a.className = 'sidebar-link';
     a.textContent = m.name;
     li.appendChild(a);

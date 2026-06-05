@@ -27,7 +27,7 @@
       <button class="menu-toggle" type="button" aria-label="Open menu" id="menu-toggle">
         <svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
       </button>
-      <a href="index-new.html" class="brand">UI Quality Bench</a>
+      <a href="index.html" class="brand">UI Quality Bench</a>
     </div>
     <div class="topbar-right">
       <a href="https://revelo.com" target="_blank" rel="noopener" class="topnav-link">
@@ -50,8 +50,8 @@
         <div class="sidebar-section">
           <div class="sidebar-title">About</div>
           <ul>
-            <li><a href="index-new.html" class="sidebar-link active">Overview</a></li>
-            <li><a href="about-new.html" class="sidebar-link">Methodology</a></li>
+            <li><a href="index.html" class="sidebar-link active">Overview</a></li>
+            <li><a href="about.html" class="sidebar-link">Methodology</a></li>
             <li><a href="assets/whitepaper.pdf" target="_blank" rel="noopener" class="sidebar-link">Whitepaper <span class="ext">↗</span></a></li>
           </ul>
         </div>
@@ -93,7 +93,7 @@
     <section>
       <h2>Go deeper</h2>
       <div class="next-grid">
-        <a href="about-new.html" class="next-card">
+        <a href="about.html" class="next-card">
           <h3>Methodology</h3>
           <p>How UI Quality Bench is built, scored, and ranked &mdash; the rubric, the evaluation flow, and the per-prompt rank matrix.</p>
           <span class="cta">Read methodology <span class="arrow">→</span></span>
@@ -121,7 +121,7 @@
   sorted.forEach(function(m) {
     var li = document.createElement('li');
     var a = document.createElement('a');
-    a.href = 'models-new/' + m.slug + '.html';
+    a.href = 'models/' + m.slug + '.html';
     a.className = 'sidebar-link';
     a.textContent = m.name;
     li.appendChild(a);
@@ -147,7 +147,7 @@
   MODELS.forEach(function(m) {
     var tr = document.createElement('tr');
     tr.className = 'row-link';
-    var url = 'models-new/' + m.slug + '.html';
+    var url = 'models/' + m.slug + '.html';
     tr.innerHTML =
       '<td class="col-rank"><a href="' + url + '"><span class="rank-num">' + m.rank + '</span></a></td>' +
       '<td class="col-model"><a href="' + url + '">' + m.name +
