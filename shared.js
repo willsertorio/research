@@ -483,8 +483,8 @@ function renderPromptMatrix(container, opts = {}) {
       cell.className = 'matrix-cell';
       cell.style.background = rankColor(val);
       cell.style.color = val < 5 ? '#070047' : (val > 7 ? '#fff' : '#070047');
-      cell.textContent = Number.isInteger(val) ? val : val.toFixed(1);
-      attachTip(cell, `<strong>P${promptNum}</strong> · ${cat.label}<br>${modelBySlug(MATRIX_MODEL_ORDER[ci]).name}: rank ${val}`);
+      cell.textContent = Number.isInteger(val) ? val.toFixed(1) : val.toFixed(1);
+      attachTip(cell, `<strong>P${promptNum}</strong> · ${cat.label}<br>${modelBySlug(MATRIX_MODEL_ORDER[ci]).name}: mean rank ${val.toFixed(1)}`);
       td.appendChild(cell);
       tr.appendChild(td);
     });
@@ -509,8 +509,8 @@ function renderModelPromptStrip(container, slug) {
     cell.className = 'cell';
     cell.style.background = rankColor(rank);
     cell.style.color = rank < 5 ? '#070047' : (rank > 7 ? '#fff' : '#070047');
-    cell.textContent = Number.isInteger(rank) ? rank : rank.toFixed(1);
-    attachTip(cell, `<strong>P${i}</strong> · ${cat.label}<br>Final rank: ${rank}`);
+    cell.textContent = Number.isInteger(rank) ? rank.toFixed(1) : rank.toFixed(1);
+    attachTip(cell, `<strong>P${i}</strong> · ${cat.label}<br>Mean rank: ${rank.toFixed(1)}`);
     strip.appendChild(cell);
   }
   container.appendChild(strip);

@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MiniMax M2.7 — UI Quality Bench</title>
+<link rel="icon" type="image/svg+xml" href='data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><text y=".9em" font-size="90">🖼️</text></svg>'>
+
+<script>
+(function() {
+  try {
+    var stored = localStorage.getItem('uqb-theme');
+    var systemDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+    document.documentElement.setAttribute('data-theme', stored || (systemDark ? 'dark' : 'light'));
+  } catch (e) {}
+})();
+</script>
+
+<link rel="stylesheet" href="../research-styles.css">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="topbar-left">
+      <button class="menu-toggle" type="button" aria-label="Open menu" id="menu-toggle">
+        <svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+      <a href="../index-new.html" class="brand">UI Quality Bench</a>
+    </div>
+    <div class="topbar-right">
+      <a href="https://revelo.com" target="_blank" rel="noopener" class="topnav-link">
+        <span class="label">revelo.com</span>
+        <span class="ext">↗</span>
+      </a>
+      <button class="theme-toggle" type="button" aria-label="Toggle color theme" id="theme-toggle">
+        <svg class="icon-moon" viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        <svg class="icon-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<div class="layout-with-submenu">
+
+  <aside class="sidebar">
+    <div class="sidebar-scroll">
+      <nav>
+        <div class="sidebar-section">
+          <div class="sidebar-title">About</div>
+          <ul>
+            <li><a href="../index-new.html" class="sidebar-link">Overview</a></li>
+            <li><a href="../about-new.html" class="sidebar-link">Methodology</a></li>
+            <li><a href="../assets/whitepaper.pdf" target="_blank" rel="noopener" class="sidebar-link">Whitepaper <span class="ext">↗</span></a></li>
+          </ul>
+        </div>
+        <div class="sidebar-section">
+          <div class="sidebar-title">Models</div>
+          <ul id="sidebar-models"></ul>
+        </div>
+      </nav>
+    </div>
+    <div class="sidebar-footer">
+      Built by <a href="https://revelo.com" target="_blank" rel="noopener">Revelo</a> · June 2026
+    </div>
+  </aside>
+
+  <aside class="submenu">
+    <ul>
+      <li><a href="#summary">Summary</a></li>
+      <li><a href="#rubric-breakdown">Rubric breakdown</a></li>
+      <li><a href="#categories">Category breakdown</a></li>
+      <li><a href="#per-prompt">Per-prompt rank</a></li>
+      
+    </ul>
+  </aside>
+
+  <main class="content">
+
+    <section class="hero" id="summary">
+      <h1>MiniMax M2.7</h1>
+      <p class="hero-lead">MiniMax · Rank #3 of 10 · Tier 3</p>
+
+      <div class="model-headstats">
+        <div class="model-headstat">
+          <div class="model-headstat-value">3.21</div>
+          <div class="model-headstat-label">Mean rank</div>
+        </div>
+        <div class="model-headstat">
+          <div class="model-headstat-value">2.83–3.63</div>
+          <div class="model-headstat-label">95% CI</div>
+        </div>
+        <div class="model-headstat">
+          <div class="model-headstat-value">2.89</div>
+          <div class="model-headstat-label">Rubric / 5</div>
+        </div>
+        <div class="model-headstat">
+          <div class="model-headstat-value">20<span style="font-size: 12px; color: var(--text-secondary);">/105</span></div>
+          <div class="model-headstat-label">Mobile</div>
+        </div>
+        <div class="model-headstat">
+          <div class="model-headstat-value">1</div>
+          <div class="model-headstat-label">Wins</div>
+        </div>
+        <div class="model-headstat">
+          <div class="model-headstat-value">24</div>
+          <div class="model-headstat-label">Top-3</div>
+        </div>
+        <div class="model-headstat">
+          <div class="model-headstat-value">1.0–7.0</div>
+          <div class="model-headstat-label">Best – worst</div>
+        </div>
+      </div>
+
+      <p class="model-char">The steady podium model. Only one outright win, but it never finished below seventh — third place is secured by consistency, not by peaks. An even profile across the rubric, and its own Tier 3, statistically separable from both Kimi above and the mid cluster below.</p>
+    </section>
+
+    <section id="rubric-breakdown">
+      <h2>Rubric breakdown</h2>
+      <div class="chart">
+        <div class="chart-head">
+          <h3>Mean score per rubric dimension</h3>
+          <p class="chart-desc">MiniMax M2.7's 1–5 score on each of the five craft dimensions, averaged across all 35 prompts and three raters.</p>
+        </div>
+        <div id="chart-rubric"></div>
+      </div>
+    </section>
+
+    <section id="categories">
+      <h2>Category breakdown</h2>
+      <div class="chart">
+        <div class="chart-head">
+          <h3>Mean rank by interface category</h3>
+          <p class="chart-desc">Average finishing position within each of the seven categories (lower is better).</p>
+        </div>
+        <div id="chart-category"></div>
+      </div>
+    </section>
+
+    <section id="per-prompt">
+      <h2>Per-prompt rank</h2>
+      <div class="chart">
+        <div class="chart-head">
+          <h3>All 35 prompts</h3>
+          <p class="chart-desc">MiniMax M2.7's mean rank on each prompt. Darker = better; lighter = worse. Hover for the exact value.</p>
+        </div>
+        <div id="chart-strip" style="margin-top: 6px;"></div>
+        <div style="display: grid; grid-template-columns: repeat(7, 1fr); gap: 2px; margin-top: 6px; font-size: 10.5px; color: var(--text-secondary); font-family: var(--font-mono);">
+          <div style="text-align:center;">Creative</div>
+          <div style="text-align:center;">Blogs</div>
+          <div style="text-align:center;">Social</div>
+          <div style="text-align:center;">Games</div>
+          <div style="text-align:center;">E-comm</div>
+          <div style="text-align:center;">Clones</div>
+          <div style="text-align:center;">Dashboards</div>
+        </div>
+      </div>
+    </section>
+
+    
+
+  </main>
+</div>
+
+<script src="../data.js"></script>
+<script src="../shared.js"></script>
+<script>
+var SLUG = "minimax-m2-7";
+var MODEL = MODELS.find(function(x) { return x.slug === SLUG; });
+
+// Sidebar models — alphabetical, current highlighted
+(function() {
+  var ul = document.getElementById('sidebar-models');
+  if (!ul) return;
+  var sorted = MODELS.slice().sort(function(a, b) {
+    return a.name.toLowerCase().localeCompare(b.name.toLowerCase());
+  });
+  sorted.forEach(function(mm) {
+    var li = document.createElement('li');
+    var a = document.createElement('a');
+    a.href = mm.slug + '.html';
+    a.className = 'sidebar-link' + (mm.slug === SLUG ? ' active' : '');
+    a.textContent = mm.name;
+    li.appendChild(a);
+    ul.appendChild(li);
+  });
+})();
+
+// Charts
+(function() {
+  function renderAll() {
+    var rb = document.getElementById('chart-rubric');
+    if (rb && typeof renderModelRubric === 'function') renderModelRubric(rb, MODEL, RUBRIC);
+    var cat = document.getElementById('chart-category');
+    if (cat && typeof renderModelCategoryBars === 'function') renderModelCategoryBars(cat, MODEL, CATEGORIES);
+    var strip = document.getElementById('chart-strip');
+    if (strip && typeof renderModelPromptStrip === 'function') renderModelPromptStrip(strip, SLUG);
+  }
+  window.__renderAll = renderAll;
+  if (document.readyState !== 'loading') renderAll();
+  else document.addEventListener('DOMContentLoaded', renderAll);
+  var t = null;
+  window.addEventListener('resize', function() { if (t) clearTimeout(t); t = setTimeout(renderAll, 250); });
+})();
+
+// Submenu scroll-spy
+(function() {
+  var links = document.querySelectorAll('.submenu a[href^="#"]');
+  if (!links.length) return;
+  var sections = Array.from(links).map(function(a) {
+    return { link: a, target: document.getElementById(a.getAttribute('href').slice(1)) };
+  }).filter(function(s) { return s.target; });
+  var raf = null;
+  function update() {
+    raf = null;
+    var active = sections[0];
+    for (var i = 0; i < sections.length; i++) {
+      if (sections[i].target.getBoundingClientRect().top - 140 <= 0) active = sections[i];
+    }
+    links.forEach(function(a) { a.classList.remove('active'); });
+    active.link.classList.add('active');
+  }
+  window.addEventListener('scroll', function() { if (!raf) raf = requestAnimationFrame(update); }, { passive: true });
+  update();
+})();
+
+// Mobile drawer
+(function() {
+  var btn = document.getElementById('menu-toggle');
+  if (!btn) return;
+  btn.addEventListener('click', function(e) {
+    e.stopPropagation();
+    document.body.classList.toggle('menu-open');
+  });
+  document.addEventListener('click', function(e) {
+    if (!document.body.classList.contains('menu-open')) return;
+    var sidebar = document.querySelector('.sidebar');
+    if (sidebar && !sidebar.contains(e.target) && e.target !== btn) {
+      document.body.classList.remove('menu-open');
+    }
+  });
+  document.addEventListener('keydown', function(e) {
+    if (e.key === 'Escape') document.body.classList.remove('menu-open');
+  });
+})();
+
+// Theme toggle
+(function() {
+  var btn = document.getElementById('theme-toggle');
+  if (!btn) return;
+  btn.addEventListener('click', function() {
+    var current = document.documentElement.getAttribute('data-theme') || 'light';
+    var next = current === 'dark' ? 'light' : 'dark';
+    document.documentElement.setAttribute('data-theme', next);
+    try { localStorage.setItem('uqb-theme', next); } catch (e) {}
+    if (window.__renderAll) window.__renderAll();
+  });
+  try {
+    var mq = window.matchMedia('(prefers-color-scheme: dark)');
+    mq.addEventListener && mq.addEventListener('change', function(e) {
+      if (!localStorage.getItem('uqb-theme')) {
+        document.documentElement.setAttribute('data-theme', e.matches ? 'dark' : 'light');
+        if (window.__renderAll) window.__renderAll();
+      }
+    });
+  } catch (e) {}
+})();
+</script>
+
+</body>
+</html>
