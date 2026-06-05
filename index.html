@@ -1,211 +1,68 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="light">
+<html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>UI Quality Bench</title>
-<meta name="description" content="A public benchmark for the design quality of AI-generated user interfaces. Built by Revelo.">
+<title>UI Quality Bench — redirecting…</title>
+<meta http-equiv="refresh" content="0; url=https://research.revelo.com/ui-quality-bench">
+<link rel="canonical" href="https://research.revelo.com/ui-quality-bench">
 <link rel="icon" type="image/svg+xml" href='data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><text y=".9em" font-size="90">🖼️</text></svg>'>
-
+<style>
+  html, body {
+    margin: 0; padding: 0;
+    height: 100%;
+    background: #FFFFFF;
+    color: #5A6172;
+    font-family: -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Helvetica, Arial, sans-serif;
+    font-size: 15px;
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+  }
+  .wrap {
+    min-height: 100%;
+    display: flex; align-items: center; justify-content: center;
+    padding: 40px 20px;
+    text-align: center;
+  }
+  .card {
+    max-width: 420px;
+  }
+  h1 {
+    font-size: 18px;
+    font-weight: 500;
+    color: #0E0E1A;
+    margin: 0 0 8px;
+    letter-spacing: -0.012em;
+  }
+  p {
+    margin: 0 0 16px;
+    color: #5A6172;
+  }
+  a {
+    color: #18006A;
+    text-decoration: none;
+    font-weight: 500;
+  }
+  a:hover { color: #28008C; }
+  @media (prefers-color-scheme: dark) {
+    html, body { background: #0B0B14; color: #9CA1AE; }
+    h1 { color: #ECEDF1; }
+    a { color: #8E7DFF; }
+    a:hover { color: #A7A4FF; }
+  }
+</style>
 <script>
-(function() {
-  try {
-    var stored = localStorage.getItem('uqb-theme');
-    var systemDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
-    document.documentElement.setAttribute('data-theme', stored || (systemDark ? 'dark' : 'light'));
-  } catch (e) {}
-})();
+  // JS redirect — runs before meta refresh in modern browsers; replace() keeps history clean
+  window.location.replace('https://research.revelo.com/ui-quality-bench');
 </script>
-
-<link rel="stylesheet" href="research-styles.css">
 </head>
 <body>
-
-<header class="topbar">
-  <div class="topbar-inner">
-    <div class="topbar-left">
-      <button class="menu-toggle" type="button" aria-label="Open menu" id="menu-toggle">
-        <svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
-      </button>
-      <a href="index.html" class="brand">UI Quality Bench</a>
-    </div>
-    <div class="topbar-right">
-      <a href="https://revelo.com" target="_blank" rel="noopener" class="topnav-link">
-        <span class="label">revelo.com</span>
-        <span class="ext">↗</span>
-      </a>
-      <button class="theme-toggle" type="button" aria-label="Toggle color theme" id="theme-toggle">
-        <svg class="icon-moon" viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
-        <svg class="icon-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
-      </button>
+  <div class="wrap">
+    <div class="card">
+      <h1>UI Quality Bench has moved.</h1>
+      <p>Redirecting you to <a href="https://research.revelo.com/ui-quality-bench">research.revelo.com/ui-quality-bench</a>.</p>
+      <p style="font-size: 13px;">If you're not redirected automatically, <a href="https://research.revelo.com/ui-quality-bench">click here</a>.</p>
     </div>
   </div>
-</header>
-
-<div class="layout">
-
-  <aside class="sidebar">
-    <div class="sidebar-scroll">
-      <nav>
-        <div class="sidebar-section">
-          <div class="sidebar-title">About</div>
-          <ul>
-            <li><a href="index.html" class="sidebar-link active">Overview</a></li>
-            <li><a href="about.html" class="sidebar-link">Methodology</a></li>
-            <li><a href="assets/whitepaper.pdf" target="_blank" rel="noopener" class="sidebar-link">Whitepaper <span class="ext">↗</span></a></li>
-          </ul>
-        </div>
-        <div class="sidebar-section">
-          <div class="sidebar-title">Models</div>
-          <ul id="sidebar-models"></ul>
-        </div>
-      </nav>
-    </div>
-    <div class="sidebar-footer">
-      Built by <a href="https://revelo.com" target="_blank" rel="noopener">Revelo</a> · June 2026
-    </div>
-  </aside>
-
-  <main class="content">
-
-    <section class="hero">
-      <h1>UI Quality Bench</h1>
-      <p class="hero-lead">A public benchmark for the design quality of AI-generated user interfaces. Ten frontier models each generate one interface for 35 hard prompts; three senior designers from our network rank every result on design craft alone.</p>
-      <p class="cred-strip">
-        <span class="num">n = 1,050</span> blinded ratings
-        <span class="sep">·</span>
-        Inter-rater agreement <span class="num">Kendall's W = 0.91</span>
-      </p>
-    </section>
-
-    <section>
-      <h2>Leaderboard</h2>
-      <div class="lb-wrap">
-        <table class="lb-table" id="lb-table"></table>
-      </div>
-      <div class="callout">
-        <strong>How to read this:</strong>
-        <span class="mono">Mean</span> is the average finishing position across 35 prompts and three raters.
-        <span class="mono">95% CI</span> is the bootstrap confidence interval &mdash; overlapping intervals mean the order between two models isn't firm. Click any row for the model's full breakdown.
-      </div>
-    </section>
-
-    <section>
-      <h2>Go deeper</h2>
-      <div class="next-grid">
-        <a href="about.html" class="next-card">
-          <h3>Methodology</h3>
-          <p>How UI Quality Bench is built, scored, and ranked &mdash; the rubric, the evaluation flow, and the per-prompt rank matrix.</p>
-          <span class="cta">Read methodology <span class="arrow">→</span></span>
-        </a>
-        <a href="assets/whitepaper.pdf" target="_blank" rel="noopener" class="next-card">
-          <h3>Whitepaper</h3>
-          <p>The full results paper, including statistical robustness checks and the v1 inter-rater reliability study.</p>
-          <span class="cta">Read whitepaper <span class="arrow">↗</span></span>
-        </a>
-      </div>
-    </section>
-
-  </main>
-</div>
-
-<script src="data.js"></script>
-<script>
-// Sidebar models — alphabetical by name
-(function() {
-  var ul = document.getElementById('sidebar-models');
-  if (!ul) return;
-  var sorted = MODELS.slice().sort(function(a, b) {
-    return a.name.toLowerCase().localeCompare(b.name.toLowerCase());
-  });
-  sorted.forEach(function(m) {
-    var li = document.createElement('li');
-    var a = document.createElement('a');
-    a.href = 'models/' + m.slug + '.html';
-    a.className = 'sidebar-link';
-    a.textContent = m.name;
-    li.appendChild(a);
-    ul.appendChild(li);
-  });
-})();
-
-// Leaderboard table (rank order, 5 columns)
-(function() {
-  var tbl = document.getElementById('lb-table');
-  if (!tbl) return;
-  var thead = document.createElement('thead');
-  thead.innerHTML =
-    '<tr>' +
-      '<th>#</th>' +
-      '<th>Model</th>' +
-      '<th>Vendor</th>' +
-      '<th class="right">Mean</th>' +
-      '<th class="right">95% CI</th>' +
-    '</tr>';
-  tbl.appendChild(thead);
-  var tbody = document.createElement('tbody');
-  MODELS.forEach(function(m) {
-    var tr = document.createElement('tr');
-    tr.className = 'row-link';
-    var url = 'models/' + m.slug + '.html';
-    tr.innerHTML =
-      '<td class="col-rank"><a href="' + url + '"><span class="rank-num">' + m.rank + '</span></a></td>' +
-      '<td class="col-model"><a href="' + url + '">' + m.name +
-        '<span class="tier-badge tier-' + m.tier + '">tier ' + m.tier + '</span>' +
-        '<span class="row-arrow">→</span>' +
-      '</a></td>' +
-      '<td class="col-vendor"><a href="' + url + '">' + m.vendor + '</a></td>' +
-      '<td class="col-num strong"><a href="' + url + '">' + m.mean.toFixed(2) + '</a></td>' +
-      '<td class="col-num"><a href="' + url + '">' + m.ci[0].toFixed(2) + '\u2013' + m.ci[1].toFixed(2) + '</a></td>';
-    tr.addEventListener('click', function(e) {
-      if (e.target.tagName === 'A') return;
-      window.location.href = url;
-    });
-    tbody.appendChild(tr);
-  });
-  tbl.appendChild(tbody);
-})();
-
-// Mobile drawer
-(function() {
-  var btn = document.getElementById('menu-toggle');
-  if (!btn) return;
-  btn.addEventListener('click', function(e) {
-    e.stopPropagation();
-    document.body.classList.toggle('menu-open');
-  });
-  document.addEventListener('click', function(e) {
-    if (!document.body.classList.contains('menu-open')) return;
-    var sidebar = document.querySelector('.sidebar');
-    if (sidebar && !sidebar.contains(e.target) && e.target !== btn) {
-      document.body.classList.remove('menu-open');
-    }
-  });
-  document.addEventListener('keydown', function(e) {
-    if (e.key === 'Escape') document.body.classList.remove('menu-open');
-  });
-})();
-
-// Theme toggle
-(function() {
-  var btn = document.getElementById('theme-toggle');
-  if (!btn) return;
-  btn.addEventListener('click', function() {
-    var current = document.documentElement.getAttribute('data-theme') || 'light';
-    var next = current === 'dark' ? 'light' : 'dark';
-    document.documentElement.setAttribute('data-theme', next);
-    try { localStorage.setItem('uqb-theme', next); } catch (e) {}
-  });
-  try {
-    var mq = window.matchMedia('(prefers-color-scheme: dark)');
-    mq.addEventListener && mq.addEventListener('change', function(e) {
-      if (!localStorage.getItem('uqb-theme')) {
-        document.documentElement.setAttribute('data-theme', e.matches ? 'dark' : 'light');
-      }
-    });
-  } catch (e) {}
-})();
-</script>
-
 </body>
 </html>
